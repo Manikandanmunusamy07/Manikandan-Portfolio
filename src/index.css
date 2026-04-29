@@ -1,0 +1,1021 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Montserrat:wght@800;900&display=swap');
+
+/* --- CUSTOM FONTS --- */
+@font-face {
+  font-family: 'Motterdam';
+  src: url('./assets/fonts/Motterdam.otf') format('opentype'),
+    url('./assets/fonts/Motterdam.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brexon';
+  src: url('./assets/fonts/Brexon-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Frontage';
+  src: url('./assets/fonts/Frontage.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --dark-green: #113c2b;
+  --bg-base: #c1f2cc;
+  --ribbon-green: #599d71;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-base);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  position: relative;
+  z-index: 50;
+  opacity: 0;
+  /* Starts hidden for animation */
+}
+
+.logo {
+  font-family: 'Motterdam', sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -1px;
+  color: #111;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--ribbon-green);
+}
+
+.dropdown .arrow-down {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #111;
+  border-bottom: 2px solid #111;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.btn-start {
+  background-color: var(--dark-green);
+  color: white;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(17, 60, 43, 0.3);
+}
+
+.arrow-right-circle {
+  background-color: white;
+  color: var(--dark-green);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 90px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Layer 1: Massive Background Text */
+.hero-bg-text {
+  position: absolute;
+  bottom: 61%;
+  left: 20%;
+  transform: translateX(-50%);
+
+  /* Applying your custom Motterdam font! */
+  font-family: 'Motterdam', cursive;
+
+  font-size: clamp(3rem, 8vw, 12rem);
+  width: 100%;
+  text-align: center;
+  font-weight: normal;
+  color: rgba(22, 64, 31, 0.413);
+  z-index: 1;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+  opacity: 0;
+}
+
+/* Layer 2: The Green Ribbon Container */
+.title-ribbon-container {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* The solid green band */
+.title-ribbon {
+  position: absolute;
+  /* clamp keeps ribbon height proportional but not too fat */
+  height: clamp(120px, 14vh, 80px);
+  background-color: var(--ribbon-green);
+  z-index: -1;
+  width: 0;
+  /* Starts at 0 width for animation */
+}
+
+/* Typing Reveal Container */
+.typing-container {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-main-title {
+  font-family: 'Brexon', sans-serif;
+  /* clamp prevents text from overflowing screen edges */
+  font-size: clamp(2rem, 9vw, 8rem);
+  font-weight: normal;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding-right: 5px;
+}
+
+/* Layer 3: Your Portrait */
+.hero-image-container {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 85%;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  opacity: 0;
+  /* Starts hidden */
+}
+
+.hero-image {
+  height: 120%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.image-fade-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(to top, var(--bg-base) 0%, transparent 100%);
+  z-index: 6;
+}
+
+/* =========================================
+   TOP-NOTCH ANIMATIONS
+   ========================================= */
+
+/* 1. Navbar sliding down gracefully */
+.animate-nav {
+  animation: slideDownFade 1s ease-out 0.2s forwards;
+}
+
+/* 2. Background text fading in softly */
+.animate-bg-text {
+  animation: fadeInScale 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+/* 3. The Green Ribbon expanding from the center */
+.animate-ribbon {
+  left: 50%;
+  transform: translateX(-50%);
+  animation: ribbonStretch 1s cubic-bezier(0.65, 0, 0.35, 1) 0.8s forwards;
+}
+
+/* 4. The Typography "Typewriter/Reveal" Effect */
+.typing-effect {
+  /* Hides the text initially using clip-path */
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  animation: textReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) 1.4s forwards;
+}
+
+
+
+/* 5. Image rising and entering a floating state */
+.animate-image {
+  animation:
+    slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards,
+    floating ease-in-out 2.4s;
+  /* Kicks in after load */
+}
+
+/* Keyframes */
+@keyframes slideDownFade {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    transform: translateX(-50%) scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ribbonStretch {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes textReveal {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes blinkCursor {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    transform: translateX(-50%) translateY(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes floating {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-12px);
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* --- RESPONSIVE MOBILE TWEAKS --- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  /* Fix alignment for the background text ("Manikandan") */
+  .hero-bg-text {
+    font-size: 5.5vw;
+    bottom: 57%;
+    left: 16%;
+    /* Overrides desktop left: 20% to center perfectly */
+    transform: translateX(-50%);
+  }
+
+  .title-ribbon {
+    height: 12vh;
+  }
+
+  /* Fix alignment and size for the "REACT DEVELOPER" text */
+  .hero-main-title {
+    font-size: 10vw;
+    /* Keeps it exactly on one line without overflowing */
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  .hero-image-container {
+    height: 65%;
+  }
+}
+
+/* =========================================
+   PREMIUM ABOUT & STATS SECTION
+   ========================================= */
+
+.about-section {
+  width: 100%;
+  
+  /* Reversed "Falling Light": Mint green at the top fading into pure white at the bottom */
+  background: linear-gradient(180deg, #c1f2cc 0%, #eafaf1 45%, #ffffff 100%);
+  
+  padding: 8rem 5% 6rem 5%;
+  position: relative;
+  z-index: 10;
+  overflow: hidden; 
+} 
+
+/* 2. Ambient Glow: Adds depth without distracting from the text */
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(140, 232, 163, 0.12) 0%, transparent 60%);
+  z-index: -1;
+  border-radius: 50%;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- Left Column --- */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--ribbon-green); /* Tied to the hero theme */
+  margin-bottom: 1.5rem;
+}
+
+.label-line {
+  width: 40px;
+  height: 3px;
+  background-color: var(--dark-green);
+  border-radius: 5px;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #111;
+}
+
+/* --- Right Column (The Glassmorphism Stats) --- */
+.stats-container {
+  display: flex;
+  gap: 1.5rem; /* Tighter gap for the new cards */
+  margin-bottom: 3rem;
+}
+
+/* 3. The Premium Glass Cards */
+.stat-box {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px); /* Frosted glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04); /* Ultra-soft shadow */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 1; /* Makes all cards equal width */
+  text-align: center;
+}
+
+.stat-box:hover {
+  transform: translateY(-8px);
+  /* Shadow gets slightly greener and deeper on hover */
+  box-shadow: 0 20px 40px rgba(17, 60, 43, 0.08); 
+  border-color: rgba(89, 157, 113, 0.3);
+}
+
+/* Gradient Typography for the Numbers */
+.stat-box h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  /* The Gradient Magic */
+  background: linear-gradient(135deg, var(--dark-green) 0%, var(--ribbon-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-box p {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #4b5563; /* Slightly softer gray for premium reading comfort */
+  font-weight: 500;
+}
+
+/* --- Logo Ticker --- */
+.client-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6rem auto 2rem auto;
+  max-width: 1400px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 3rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.logo-item {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #b0b0b0; 
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  /* Subtle grayscale effect that turns to color on hover */
+  filter: grayscale(100%) opacity(0.6);
+}
+
+.logo-item:hover {
+  color: var(--dark-green);
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.05);
+}
+
+/* --- Responsive Mobile Tweaks --- */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .stats-container {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  
+  .stat-box {
+    min-width: calc(50% - 1.5rem); /* 2x2 grid on tablets */
+  }
+  
+  .client-logos {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-box {
+    min-width: 100%; /* Stack cards vertically on tiny phones */
+  }
+}
+
+/* =========================================
+   INFINITE SCROLLING TECH LOGOS
+   ========================================= */
+
+.marquee-wrapper {
+  margin: 6rem auto 2rem auto;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 3rem;
+  text-align: center;
+}
+
+.marquee-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--ribbon-green);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.marquee-container {
+  width: 100vw;
+  max-width: 100%;
+  overflow: hidden; 
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content; 
+  animation: scrollMarquee 30s linear infinite; /* Slightly slower since we added more logos */
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.tech-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 3rem; 
+}
+
+.tech-logo img,
+.tech-logo svg {
+  height: 40px; 
+  width: auto;
+  /* Removed grayscale, added transparency for a soft, natural color look */
+  filter: opacity(0.5); 
+  transition: all 0.3s ease;
+}
+
+.github-logo svg {
+  /* Changed from grey to your theme's ribbon green */
+  fill: var(--ribbon-green); 
+}
+
+.tech-logo span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  /* Changed from grey to your theme's ribbon green */
+  color: var(--ribbon-green); 
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effects - Pops into full brightness/dark green */
+.tech-logo:hover img,
+.tech-logo:hover svg {
+  filter: opacity(1);
+  transform: scale(1.1);
+}
+
+.tech-logo.github-logo:hover svg {
+  fill: var(--dark-green); 
+}
+
+.tech-logo:hover span {
+  color: var(--dark-green);
+}
+
+@keyframes scrollMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%); 
+  }
+}
+
+@media (max-width: 768px) {
+  .tech-logo {
+    padding: 0 1.5rem; 
+  }
+  
+  .tech-logo img,
+  .tech-logo svg {
+    height: 30px; 
+  }
+  
+  .tech-logo span {
+    font-size: 1rem;
+  }
+}
+
+/* =========================================
+   SERVICES SECTION
+   ========================================= */
+
+.services-section {
+  padding: 8rem 5%;
+  background-color: #eef8f0; /* Matches the design's light greenish-white background */
+  position: relative;
+  z-index: 10;
+}
+
+.services-header {
+  max-width: 1400px;
+  margin: 0 auto 4rem auto;
+}
+
+.services-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.services-subtitle {
+  max-width: 350px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background-color: #ffffff;
+  padding: 3rem 2.5rem;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(17, 60, 43, 0.08);
+}
+
+/* Hand-crafted Design Icons */
+.service-icon {
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+/* Premium SVG Icons */
+.service-icon {
+  margin-bottom: 2rem;
+}
+
+.premium-svg {
+  width: 70px;
+  height: 70px;
+  background-color: #f3fdf6; /* Very soft green base */
+  border: 1px solid rgba(17, 60, 43, 0.1);
+  border-radius: 20px; /* Modern squircle look */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--dark-green);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Stunning hover effect for the icon box */
+.service-card:hover .premium-svg {
+  background-color: var(--dark-green);
+  color: #ffffff; /* Icon turns white */
+  transform: scale(1.1) rotate(-5deg); /* Slight pop and tilt */
+  box-shadow: 0 10px 20px rgba(17, 60, 43, 0.2);
+}
+
+/* Typography Inside Cards */
+.service-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Typography Inside Cards */
+.service-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Services Footer */
+.services-footer {
+  max-width: 1400px;
+  margin: 4rem auto 0 auto;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.digital-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #555;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  letter-spacing: 1px;
+}
+
+.btn-service {
+  background-color: #cde8d3;
+  color: var(--dark-green);
+}
+
+.btn-service:hover {
+  background-color: #bce0c3;
+}
+
+.btn-service .arrow-right-circle {
+  background-color: #ffffff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .services-footer {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+/* =========================================
+   PROJECTS SECTION (Sticky Scroll)
+   ========================================= */
+
+.projects-section {
+  padding: 8rem 5%;
+  background-color: #ffffff;
+  position: relative;
+  z-index: 10;
+}
+
+.projects-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 5rem;
+  align-items: flex-start; /* CRITICAL: Allows the left side to be sticky relative to the top */
+}
+
+/* Left Side (Sticky) */
+.projects-left {
+  flex: 0 0 40%;
+  position: -webkit-sticky; 
+  position: sticky;
+  top: 15vh; 
+  height: max-content; 
+  align-self: flex-start; 
+}
+.sticky-project-details {
+  margin-top: 4rem;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.project-number-display {
+  font-family: 'Brexon', sans-serif;
+  font-size: 5rem;
+  line-height: 0.8;
+  color: var(--ribbon-green);
+  opacity: 0.2;
+}
+
+.project-text-display {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-category {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ribbon-green);
+  letter-spacing: 2px;
+}
+
+.active-project-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #111;
+  line-height: 1.1;
+}
+
+.active-project-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #6b7280;
+  font-weight: 500;
+  max-width: 400px;
+}
+
+/* Right Side (Scrolling) */
+.projects-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15vh; /* Space between each project scroll block */
+  padding-bottom: 20vh; /* Extra space at bottom so the last item can hit the trigger point */
+}
+
+.project-image-wrapper {
+  height: 70vh; /* Make each image container tall enough to scroll past */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mockup Placeholder Styling (Replace with actual images later) */
+.mockup-container {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #eef8f0 0%, #cde8d3 100%);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease;
+}
+
+.project-image-wrapper:hover .mockup-container {
+  transform: scale(1.02);
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* React Key Change Animations */
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 0.2; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .projects-container {
+    flex-direction: column; /* Stack on smaller screens */
+    gap: 3rem;
+  }
+  
+  .projects-left {
+    position: relative; /* Remove sticky on mobile/tablet */
+    top: 0;
+    flex: 1;
+    width: 100%;
+  }
+
+  .project-image-wrapper {
+    height: 50vh;
+  }
+  
+  .projects-right {
+    gap: 5vh;
+  }
+}
