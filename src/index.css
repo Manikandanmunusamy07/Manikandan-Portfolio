@@ -1098,6 +1098,34 @@ body {
 }
 
 /* =========================================
+   SKILLS SECTION
+   ========================================= */
+
+.skills-section {
+  padding: 6rem 5%;
+  /* Light greenish gradient matching your about section! */
+  background: linear-gradient(180deg, #ffffff 0%, #eafaf1 50%, #c1f2cc 100%);
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Make text dark for the light background */
+.skills-section .section-label { color: var(--ribbon-green); }
+.skills-section .section-title { color: #111; }
+.skills-section .label-line { background-color: var(--dark-green); }
+
+.skills-header {
+  margin-bottom: 2rem; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.center-label { justify-content: center; }
+.text-center { text-align: center; }
+
+/* =========================================
    ORBIT CONTAINER LOGIC (HALF-CIRCLE ARC)
    ========================================= */
 
@@ -1112,7 +1140,7 @@ body {
   padding-bottom: 3rem; 
 }
 
-/* The Dashed Circular Track - Changed to dark green dash */
+/* The Dashed Circular Track */
 .orbit-circle {
   width: 800px;
   height: 800px;
@@ -1148,7 +1176,7 @@ body {
   width: 120px;
   height: 120px;
   margin-bottom: 1.5rem;
-  /* Soft premium drop shadow instead of neon glow */
+  /* Soft premium drop shadow */
   filter: drop-shadow(0 20px 40px rgba(17, 60, 43, 0.15));
 }
 
@@ -1157,10 +1185,9 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  color: var(--dark-green);
 }
 
-/* Changed center text to dark */
+/* Center text dark */
 .orbit-center-text h3 {
   font-family: 'Montserrat', sans-serif;
   font-size: 2.2rem;
@@ -1212,17 +1239,17 @@ body {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Grayed out until active */
+/* NATURAL COLORS: Removed grayscale, slight dim for inactive */
 .orbit-icon-container img,
 .orbit-icon-container svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  color: #6b7280;
   transition: all 0.4s ease;
-  filter: grayscale(100%) opacity(0.6);
+  opacity: 0.6; 
 }
 
+/* Active state pops to full scale and brightness */
 .active-orbit-item .orbit-icon-container {
   background-color: #ffffff;
   border-color: var(--ribbon-green);
@@ -1232,19 +1259,12 @@ body {
 
 .active-orbit-item .orbit-icon-container img,
 .active-orbit-item .orbit-icon-container svg {
-  color: var(--dark-green);
-  filter: grayscale(0%) opacity(1);
+  opacity: 1; /* Full brightness */
 }
 
 /* Custom SVG icon overrides */
-.skill-svg-icon {
-  width: 100%;
-  height: 100%;
-}
-.skill-svg-icon-filled {
-  width: 100%;
-  height: 100%;
-}
+.skill-svg-icon { width: 100%; height: 100%; }
+.skill-svg-icon-filled { width: 100%; height: 100%; }
 
 /* Animations */
 @keyframes spinOrbit {
@@ -1262,25 +1282,73 @@ body {
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Responsive tweaks for orbit */
+
+
+/* =========================================
+   PERFECTED MOBILE RESPONSIVE SCALING
+   ========================================= */
+
 @media (max-width: 768px) {
-  .orbit-section-container { height: 400px; margin-top: 2rem; }
+  /* Tablet Scaling */
+  .orbit-section-container { height: 420px; margin-top: 2rem; padding-bottom: 0; }
   .orbit-circle { width: 600px; height: 600px; bottom: -300px; margin-left: -300px; }
   .orbit-item-wrapper { width: 50px; height: 50px; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-300px); }
   .orbit-icon-container { padding: 10px; border-radius: 12px; }
-  .orbit-center { width: 250px; }
-  .orbit-center-icon { width: 80px; height: 80px; }
-  .orbit-center-text h3 { font-size: 1.5rem; }
-  .orbit-center-text p { font-size: 0.8rem; }
+  
+  /* Absolute Positioning anchors it perfectly in the arch */
+  .orbit-center {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+  }
+  .orbit-center-icon { width: 80px; height: 80px; margin-bottom: 12px; }
+  .orbit-center-text h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .orbit-center-text p { font-size: 0.85rem; }
 }
 
 @media (max-width: 480px) {
-  .orbit-section-container { height: 300px; margin-top: 1rem; padding-bottom: 2rem; }
-  .orbit-circle { width: 400px; height: 400px; bottom: -200px; margin-left: -200px; }
-  .orbit-item-wrapper { width: 40px; height: 40px; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-200px); }
+  /* Mobile Phone Scaling */
+  .orbit-section-container { 
+    height: 380px; 
+    margin-top: 1rem; 
+    padding-bottom: 0; 
+  }
+  .orbit-circle { 
+    width: 480px; 
+    height: 480px; 
+    bottom: -240px; 
+    margin-left: -240px; 
+  }
+  .orbit-item-wrapper { 
+    width: 40px; 
+    height: 40px; 
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-240px); 
+  }
   .orbit-icon-container { padding: 8px; border-radius: 10px; }
-  .orbit-center { width: 200px; }
-  .orbit-center-icon { width: 60px; height: 60px; }
-  .orbit-center-text h3 { font-size: 1.2rem; }
-  .orbit-center-text p { font-size: 0.75rem; }
+  
+  /* Absolute Positioning to stop crushing the content */
+  .orbit-center { 
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%; 
+  }
+  .orbit-center-icon { 
+    width: 60px; /* Shrunk from 120px to give maximum space */
+    height: 60px; 
+    margin-bottom: 10px; 
+  }
+  .orbit-center-text h3 { 
+    font-size: 1.25rem; 
+    margin-bottom: 5px; 
+  }
+  .orbit-center-text p { 
+    font-size: 0.75rem; 
+    line-height: 1.4; 
+    margin: 0;
+    padding: 0 10px; /* Keeps text from touching edges */
+  }
 }
