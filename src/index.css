@@ -866,12 +866,13 @@ body {
 }
 
 /* =========================================
-   PROJECTS SECTION (Sticky Scroll)
+   PROJECTS SECTION
    ========================================= */
 
 .projects-section {
   padding: 8rem 5%;
-  background-color: #ffffff;
+  /* Premium background gradient */
+  background: linear-gradient(180deg, #f3fdf6 0%, #ffffff 50%, #eafaf1 100%);
   position: relative;
   z-index: 10;
 }
@@ -881,10 +882,10 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   gap: 5rem;
-  align-items: flex-start; /* CRITICAL: Allows the left side to be sticky relative to the top */
+  align-items: flex-start; 
 }
 
-/* Left Side (Sticky) */
+/* Left Side (Sticky on Desktop) */
 .projects-left {
   flex: 0 0 40%;
   position: -webkit-sticky; 
@@ -893,6 +894,7 @@ body {
   height: max-content; 
   align-self: flex-start; 
 }
+
 .sticky-project-details {
   margin-top: 4rem;
   display: flex;
@@ -900,6 +902,7 @@ body {
   align-items: flex-start;
 }
 
+/* Base Typography for Projects */
 .project-number-display {
   font-family: 'Brexon', sans-serif;
   font-size: 5rem;
@@ -937,24 +940,30 @@ body {
   max-width: 400px;
 }
 
-/* Right Side (Scrolling) */
+/* Right Side (Scrolling on Desktop) */
 .projects-right {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 15vh; /* Space between each project scroll block */
-  padding-bottom: 20vh; /* Extra space at bottom so the last item can hit the trigger point */
+  gap: 15vh; 
+  padding-bottom: 20vh; 
 }
 
 .project-image-wrapper {
-  height: 70vh; /* Make each image container tall enough to scroll past */
+  height: 70vh; 
   width: 100%;
   display: flex;
+  flex-direction: column; /* Prepares for mobile stacking */
   align-items: center;
   justify-content: center;
 }
 
-/* Mockup Placeholder Styling (Replace with actual images later) */
+/* Hide Mobile Text by default on Desktop */
+.mobile-project-details {
+  display: none; 
+}
+
+/* Mockup Cards */
 .mockup-container {
   width: 100%;
   height: 100%;
@@ -965,6 +974,7 @@ body {
   justify-content: center;
   box-shadow: 0 20px 50px rgba(0,0,0,0.05);
   transition: transform 0.4s ease;
+  overflow: hidden;
 }
 
 .project-image-wrapper:hover .mockup-container {
@@ -978,45 +988,105 @@ body {
   border-radius: inherit;
 }
 
-/* React Key Change Animations */
-.animate-slide-up {
-  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease forwards;
-}
+/* React Key Change Animations (Desktop only) */
+.animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
 
 @keyframes slideUp {
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 0.2; }
 }
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-/* Responsive adjustments */
+/* =========================================
+   NATIVE MOBILE SCROLLING (Text -> Image)
+   ========================================= */
+
 @media (max-width: 1024px) {
   .projects-container {
-    flex-direction: column; /* Stack on smaller screens */
-    gap: 3rem;
+    flex-direction: column; 
+    gap: 2rem;
   }
   
+  /* Disable Sticky Left Side & Hide the Dynamic Text */
   .projects-left {
-    position: relative; /* Remove sticky on mobile/tablet */
+    position: relative; 
     top: 0;
-    flex: 1;
+    flex: none;
     width: 100%;
+    margin-bottom: 1rem;
+  }
+  .sticky-project-details {
+    display: none; /* Hide desktop dynamic text */
+  }
+
+  /* Right Side styling for Native Flow */
+  .projects-right {
+    gap: 5rem; /* Space between each complete project block */
+    padding-bottom: 5vh;
   }
 
   .project-image-wrapper {
-    height: 50vh;
+    height: auto; /* Let content dictate height */
+    align-items: flex-start;
   }
   
+  /* SHOW the interleaved mobile text! */
+  .mobile-project-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    position: relative;
+    width: 100%;
+  }
+
+  /* Style the number to sit nicely behind the text */
+  .mobile-project-details .project-number-display {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    font-size: 4rem;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  .mobile-project-details .project-category,
+  .mobile-project-details .active-project-title,
+  .mobile-project-details .active-project-desc {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mockup-container {
+    height: 50vh; /* Consistent image height */
+  }
+}
+
+@media (max-width: 480px) {
   .projects-right {
-    gap: 5vh;
+    gap: 4rem;
+  }
+  
+  .mockup-container {
+    height: 40vh; /* Slightly smaller for tiny phones */
+    border-radius: 20px;
+  }
+
+  .mobile-project-details .project-number-display {
+    font-size: 3rem;
+    top: -15px;
+  }
+  
+  .active-project-title {
+    font-size: 1.6rem;
+  }
+  
+  .active-project-desc {
+    font-size: 0.9rem;
   }
 }
 

@@ -463,6 +463,7 @@ function App() {
           </div>
 
           {/* RIGHT SIDE: Scrolling Images */}
+          {/* RIGHT SIDE: Scrolling Images */}
           <div className="projects-right">
             {projectsData.map((proj, index) => (
               <div 
@@ -471,6 +472,15 @@ function App() {
                 data-index={index}
                 ref={(el) => (projectRefs.current[index] = el)}
               >
+                {/* --- NEW: MOBILE TEXT (Hidden on Desktop) --- */}
+                <div className="mobile-project-details">
+                  <div className="project-number-display">{proj.id}</div>
+                  <span className="project-category">{proj.category}</span>
+                  <h3 className="active-project-title">{proj.title}</h3>
+                  <p className="active-project-desc">{proj.desc}</p>
+                </div>
+
+                {/* The Image */}
                 <div className="mockup-container">
                   <img src={proj.image} alt={proj.title} className="project-image" />
                 </div>
